@@ -1,17 +1,33 @@
 # Spring AI Higgsfield
 
-An unofficial Java integration of Higgsfield image and video generation with Spring AI. Requires Java 25 and Spring AI 2.0.1. This project is not affiliated with Higgsfield or Spring.
+An unofficial Java integration of Higgsfield image and video generation with Spring AI. Requires Java 25 and Spring AI 2.0.3. This project is not affiliated with Higgsfield or Spring.
 
-The SDK dependency is `io.github.mityushin:higgsfield-java-sdk`. The SDK dependency version is `0.1.0`.
+## Installation
 
-`HiggsfieldImageModel` implements Spring AI `ImageModel`. `HiggsfieldAsyncImageModel` exposes submit and poll operations through this library's own asynchronous image interface. `HiggsfieldVideoModel` provides submit and poll operations through this library's video interfaces; these are not official Spring AI contracts.
+```xml
+<dependency>
+  <groupId>io.github.mityushin</groupId>
+  <artifactId>spring-ai-higgsfield</artifactId>
+  <version>0.2.0</version>
+</dependency>
+```
+
+Maven resolves [Higgsfield Java SDK](https://github.com/Mityushin/higgsfield-java-sdk) and [Spring AI Video Model](https://github.com/Mityushin/spring-ai-model-video) at version `0.1.0`.
+
+## Migrating from 0.1.0
+
+Video types moved from `io.github.mityushin.springai.higgsfield.video` to `io.github.mityushin.springai.video`. Update your imports and recompile all callers because the method signatures changed. Keep `HiggsfieldVideoModel` and `HiggsfieldVideoOptions` in the provider package.
+
+## Usage
+
+`HiggsfieldImageModel` implements Spring AI `ImageModel`. `HiggsfieldAsyncImageModel` exposes submit and poll operations through this library's own asynchronous image interface. `HiggsfieldVideoModel` provides submit and poll operations through the shared `io.github.mityushin:spring-ai-model-video:0.1.0` interfaces; these are not official Spring AI contracts.
 
 ```java
 import io.github.mityushin.higgsfield.HiggsfieldClient;
 import io.github.mityushin.higgsfield.catalog.HiggsfieldModels;
 import io.github.mityushin.springai.higgsfield.HiggsfieldVideoModel;
 import io.github.mityushin.springai.higgsfield.HiggsfieldVideoOptions;
-import io.github.mityushin.springai.higgsfield.video.VideoPrompt;
+import io.github.mityushin.springai.video.VideoPrompt;
 import java.util.Map;
 
 try (var client = HiggsfieldClient.fromEnvironment()) {

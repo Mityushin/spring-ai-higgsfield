@@ -2,7 +2,7 @@ package io.github.mityushin.springai.higgsfield;
 
 import io.github.mityushin.higgsfield.HiggsfieldClient;
 import io.github.mityushin.higgsfield.RequestStatus;
-import io.github.mityushin.springai.higgsfield.video.*;
+import io.github.mityushin.springai.video.*;
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;

@@ -2,7 +2,7 @@ package io.github.mityushin.higgsfield;
 
 import io.github.mityushin.springai.higgsfield.*;
 import org.junit.jupiter.api.Test;
-import io.github.mityushin.springai.higgsfield.video.*;
+import io.github.mityushin.springai.video.*;
 import org.springframework.ai.image.*;
 import java.net.*;
 import java.net.http.*;

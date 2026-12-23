@@ -1,6 +1,6 @@
 package io.github.mityushin.springai.higgsfield;
 
-import io.github.mityushin.springai.higgsfield.video.VideoOptions;
+import io.github.mityushin.springai.video.VideoOptions;
 import java.util.Map;
 import java.util.Objects;
 import io.github.mityushin.higgsfield.SubmitOptions;
